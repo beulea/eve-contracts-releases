@@ -6,7 +6,7 @@
 
 The in-game finder only matches the constants: name, price, location. It can't look inside a contract — so a T2 BPO at the ME/TE you want, an abyssal module with the roll you need, or a fair multi-item pack are all invisible until you open them one by one. This app pulls **every public contract in New Eden**, indexes their contents, and lets you search that: blueprint ME/TE, abyssal rolled stats, pack appraisal. Runs on your machine, works offline. This repository hosts the **downloads**, the **auto-update feed**, and **support** (Issues + Wiki); the source lives in a separate repository.
 
-**[⬇ Download the latest release](../../releases/latest)** · macOS (Apple Silicon) & Windows (x64)
+**[⬇ Download the latest release](../../releases/latest)** · macOS (Apple Silicon), Windows (x64) & Linux (x86_64)
 
 ---
 
@@ -33,6 +33,7 @@ Get the latest build from the [**Releases**](../../releases/latest) page:
 
 - **macOS** (Apple Silicon): `.dmg`
 - **Windows** (x64): `…-setup.exe` (NSIS installer)
+- **Linux** (x86_64): `.AppImage` — `chmod +x` it and run (some distros need FUSE)
 
 Once installed, the app checks here for updates and installs them in place — a one-click "Update & restart".
 
@@ -47,6 +48,7 @@ Builds are unsigned (no paid Apple/Windows certificate yet), so the OS shows a o
   xattr -dr com.apple.quarantine "/Applications/Beulea’s EVE Contracts.app"
   ```
 - **Windows** — SmartScreen ("Windows protected your PC"): click **More info** → **Run anyway**.
+- **Linux** — no signing/Gatekeeper equivalent: `chmod +x Beulea*.AppImage` and run it. If it won't start, install FUSE (`sudo apt install libfuse2` on Debian/Ubuntu) or run with `--appimage-extract-and-run`.
 
 One-time for a fresh download; after that it launches normally, and auto-updates never re-trigger the warning.
 
